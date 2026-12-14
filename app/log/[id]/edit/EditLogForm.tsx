@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { isWithinLimit, limitMessage } from "@/lib/localdb/limits";
 import { exercises as seedExercises } from "@/data/exercises";
 import {
   cacheExercises,
@@ -164,6 +165,23 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
     if (blocks.length === 0 || totalSets === 0) {
       setError("At least one set is required.");
       return;
+    }
+
+    for (const block of blocks) {
+      for (const set of block.sets) {
+        if (!isWithinLimit("reps", set.reps)) {
+          setError(limitMessage("reps"));
+          return;
+        }
+        if (set.rpe !== "" && !isWithinLimit("rpe", Number(set.rpe))) {
+          setError(limitMessage("rpe"));
+          return;
+        }
+        if (!isWithinLimit("restSeconds", set.restSeconds)) {
+          setError(limitMessage("restSeconds"));
+          return;
+        }
+      }
     }
 
     const payload = {

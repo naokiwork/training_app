@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { isWithinLimit, limitMessage } from "@/lib/localdb/limits";
 import { exercises as seedExercises } from "@/data/exercises";
 import { courses } from "@/data/courses";
 import {
@@ -337,16 +338,20 @@ export function NewLogForm() {
 
     for (const block of blocks) {
       for (const set of block.sets) {
-        if (set.rpe !== "" && (set.rpe < 0 || set.rpe > 10)) {
-          setError("RPE must be between 0 and 10.");
+        if (!isWithinLimit("reps", set.reps)) {
+          setError(limitMessage("reps"));
           return;
         }
-        if (set.restSeconds < 0 || set.restSeconds > 3600) {
-          setError("Rest seconds must be between 0 and 3600.");
+        if (set.rpe !== "" && !isWithinLimit("rpe", set.rpe)) {
+          setError(limitMessage("rpe"));
           return;
         }
-        if (set.weightKg !== "" && (set.weightKg < 0 || set.weightKg > 1000)) {
-          setError("Weight must be between 0 and 1000kg.");
+        if (!isWithinLimit("restSeconds", set.restSeconds)) {
+          setError(limitMessage("restSeconds"));
+          return;
+        }
+        if (set.weightKg !== "" && !isWithinLimit("weightKg", set.weightKg)) {
+          setError(limitMessage("weightKg"));
           return;
         }
       }
