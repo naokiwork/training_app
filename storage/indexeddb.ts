@@ -86,7 +86,8 @@ const RECORD_FIELDS: Record<Exclude<StoreName, "meta">, FieldChecks> = {
 };
 
 // The app stores exactly these `meta` entries (see lib/localdb/repo.ts).
-const META_VALUES: Record<string, Check> = {
+// A Map, not a plain object: a key like "constructor" must not find an inherited property.
+const META_VALUES = new Map<string, Check>(Object.entries({
   // { "YYYY-MM-DD": number of sessions that day }
   dailyCounts: (v) => isRecord(v) && Object.entries(v).every(([day, n]) => isIsoDate(day) && isIndex(n)),
   // The last set the user entered. Only types are checked: it is a convenience draft.
@@ -95,7 +96,7 @@ const META_VALUES: Record<string, Check> = {
     isStr(v.exerciseId) && optStr(v.exerciseName) && isNum(v.reps) &&
     optional(isNum)(v.weightKg) && optional(isNum)(v.rpe) && optional(isNum)(v.restSeconds) &&
     optional(isBool)(v.formQualityFlag) && isTimestamp(v.updatedAt),
-};
+}));
 
 function fail(message: string): never {
   throw new Error(`Invalid backup: ${message}`);
@@ -151,7 +152,7 @@ function validateBackup(value: unknown): Record<StoreName, Rec[]> {
     checkFields(store, rows[store], fields);
   }
   rows.meta.forEach((row, i) => {
-    const check = typeof row.key === "string" ? META_VALUES[row.key] : undefined;
+    const check = typeof row.key === "string" ? META_VALUES.get(row.key) : undefined;
     if (!check) fail(`meta[${i}] has an unknown key.`);
     if (!check(row.value)) fail(`meta[${i}] ("${row.key}") has an invalid value.`);
   });
