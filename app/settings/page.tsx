@@ -43,8 +43,9 @@ export default function SettingsPage() {
       const parsed = JSON.parse(text) as unknown;
       await importLocalBackup(parsed);
       setMessage("Backup imported.");
-    } catch {
-      setError("Import failed. Check file format/schemaVersion.");
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : "Check file format/schemaVersion.";
+      setError(`Import failed. Your existing data was not changed. ${reason}`);
     } finally {
       setLoading(false);
     }
