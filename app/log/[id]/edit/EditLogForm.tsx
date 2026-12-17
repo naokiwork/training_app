@@ -19,6 +19,7 @@ type Exercise = {
 
 type SetRow = {
   reps: number;
+  weightKg: number | "";
   rpe: number | "";
   restSeconds: number;
   formQualityFlag: boolean;
@@ -34,6 +35,8 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
   const router = useRouter();
   const [date, setDate] = useState("");
   const [painFlag, setPainFlag] = useState(false);
+  // Not editable here, but must be kept: saving rewrites the whole session.
+  const [notes, setNotes] = useState<string | undefined>(undefined);
   const [exerciseSearch, setExerciseSearch] = useState("");
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [blocks, setBlocks] = useState<ExerciseBlock[]>([]);
@@ -52,12 +55,14 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
       }
       setDate(detail.date);
       setPainFlag(detail.painFlag);
+      setNotes(detail.notes);
       setBlocks(
         detail.exercises.map((exerciseBlock) => ({
           exerciseId: exerciseBlock.exerciseId,
           exerciseName: exerciseBlock.exerciseName,
           sets: exerciseBlock.sets.map((set) => ({
             reps: set.reps,
+            weightKg: set.weightKg ?? "",
             rpe: set.rpe ?? "",
             restSeconds: set.restSeconds ?? 90,
             formQualityFlag: set.formQualityFlag,
@@ -106,7 +111,7 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
         {
           exerciseId: exercise.id,
           exerciseName: exercise.name,
-          sets: [{ reps: 8, rpe: "", restSeconds: 90, formQualityFlag: false }],
+          sets: [{ reps: 8, weightKg: "", rpe: "", restSeconds: 90, formQualityFlag: false }],
         },
       ];
     });
@@ -123,6 +128,7 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
             ...block.sets,
             {
               reps: last.reps,
+              weightKg: last.weightKg,
               rpe: last.rpe,
               restSeconds: last.restSeconds,
               formQualityFlag: false,
@@ -173,6 +179,10 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
           setError(limitMessage("reps"));
           return;
         }
+        if (set.weightKg !== "" && !isWithinLimit("weightKg", set.weightKg)) {
+          setError(limitMessage("weightKg"));
+          return;
+        }
         if (set.rpe !== "" && !isWithinLimit("rpe", Number(set.rpe))) {
           setError(limitMessage("rpe"));
           return;
@@ -188,10 +198,12 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
       id: sessionId,
       date,
       painFlag,
+      notes,
       exercises: blocks.map((block) => ({
         exerciseId: block.exerciseId,
         sets: block.sets.map((set) => ({
           reps: set.reps,
+          weightKg: set.weightKg === "" ? undefined : set.weightKg,
           rpe: set.rpe === "" ? undefined : Number(set.rpe),
           restSeconds: set.restSeconds,
           formQualityFlag: set.formQualityFlag,
@@ -295,6 +307,24 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
                   value={set.reps}
                   onChange={(event) =>
                     updateSet(block.exerciseId, setIndex, "reps", Number(event.target.value))
+                  }
+                  className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
+                />
+                <input
+                  type="number"
+                  min={0}
+                  max={1000}
+                  step={0.5}
+                  placeholder="Weight kg"
+                  aria-label="Weight (kg)"
+                  value={set.weightKg}
+                  onChange={(event) =>
+                    updateSet(
+                      block.exerciseId,
+                      setIndex,
+                      "weightKg",
+                      event.target.value === "" ? "" : Number(event.target.value)
+                    )
                   }
                   className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
                 />
