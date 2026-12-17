@@ -13,7 +13,7 @@ const styleMap = {
 export function StatusBadge({ status, label }: StatusBadgeProps) {
   return (
     <span
-      className={`inline-flex rounded border px-2 py-0.5 text-xs font-medium ${styleMap[status]}`}
+      className={`inline-flex rounded-sm border px-2 py-0.5 text-xs font-medium ${styleMap[status]}`}
     >
       {label}
     </span>

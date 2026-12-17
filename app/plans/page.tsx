@@ -21,7 +21,7 @@ export default async function PlansPage() {
       />
       <h1 className="text-2xl font-bold">Workout Plans</h1>
       {visiblePlans.length === 0 ? (
-        <div className="rounded border border-slate-800 p-4 text-sm text-slate-400">
+        <div className="rounded-sm border border-slate-800 p-4 text-sm text-slate-400">
           No plans available.
         </div>
       ) : (
@@ -30,7 +30,7 @@ export default async function PlansPage() {
             <Link
               key={plan.id}
               href={`/plans/${plan.id}`}
-              className="rounded border border-slate-800 p-4 hover:bg-slate-900"
+              className="rounded-sm border border-slate-800 p-4 hover:bg-slate-900"
             >
               <div className="mb-2 flex items-center justify-between">
                 <h2 className="font-semibold">{plan.title}</h2>

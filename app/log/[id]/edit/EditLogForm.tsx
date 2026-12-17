@@ -235,7 +235,7 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
         <button
           type="button"
           onClick={() => router.push("/log")}
-          className="rounded border border-slate-700 px-3 py-1 text-sm"
+          className="rounded-sm border border-slate-700 px-3 py-1 text-sm"
         >
           Back to Log
         </button>
@@ -251,7 +251,7 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
           type="date"
           value={date}
           onChange={(event) => setDate(event.target.value)}
-          className="rounded border border-slate-700 bg-slate-900 px-3 py-1 text-sm"
+          className="rounded-sm border border-slate-700 bg-slate-900 px-3 py-1 text-sm"
         />
         <label className="flex items-center gap-2 text-sm text-slate-300">
           <input
@@ -269,7 +269,7 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
           value={exerciseSearch}
           onChange={(event) => setExerciseSearch(event.target.value)}
           placeholder="Search exercises..."
-          className="mb-3 w-full rounded border border-slate-700 bg-slate-900 px-3 py-2 text-sm"
+          className="mb-3 w-full rounded-sm border border-slate-700 bg-slate-900 px-3 py-2 text-sm"
         />
         <div className="flex flex-wrap gap-2">
           {filteredExercises.map((exercise) => (
@@ -277,7 +277,7 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
               key={exercise.id}
               type="button"
               onClick={() => addExercise(exercise)}
-              className="rounded border border-slate-700 px-2 py-1 text-xs text-slate-300 hover:bg-slate-800"
+              className="rounded-sm border border-slate-700 px-2 py-1 text-xs text-slate-300 hover:bg-slate-800"
             >
               {exercise.name}
             </button>
@@ -292,7 +292,7 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
             <button
               type="button"
               onClick={() => addSet(block.exerciseId)}
-              className="rounded border border-slate-700 px-2 py-1 text-xs"
+              className="rounded-sm border border-slate-700 px-2 py-1 text-xs"
             >
               Add Set
             </button>
@@ -308,7 +308,7 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
                   onChange={(event) =>
                     updateSet(block.exerciseId, setIndex, "reps", Number(event.target.value))
                   }
-                  className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
+                  className="rounded-sm border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
                 />
                 <input
                   type="number"
@@ -326,7 +326,7 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
                       event.target.value === "" ? "" : Number(event.target.value)
                     )
                   }
-                  className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
+                  className="rounded-sm border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
                 />
                 <input
                   type="number"
@@ -343,7 +343,7 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
                       event.target.value === "" ? "" : Number(event.target.value)
                     )
                   }
-                  className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
+                  className="rounded-sm border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
                 />
                 <input
                   type="number"
@@ -359,7 +359,7 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
                       Number(event.target.value)
                     )
                   }
-                  className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
+                  className="rounded-sm border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
                 />
                 <label className="flex items-center gap-2 text-xs text-slate-300">
                   <input
@@ -379,7 +379,7 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
                 <button
                   type="button"
                   onClick={() => removeSet(block.exerciseId, setIndex)}
-                  className="rounded border border-rose-800 px-2 py-1 text-xs text-rose-300"
+                  className="rounded-sm border border-rose-800 px-2 py-1 text-xs text-rose-300"
                 >
                   Delete Set
                 </button>
@@ -395,7 +395,7 @@ export function EditLogForm({ sessionId }: { sessionId: string }) {
         type="button"
         onClick={saveLog}
         disabled={isSaving}
-        className="rounded bg-emerald-600 px-3 py-2 text-sm text-white disabled:opacity-50"
+        className="rounded-sm bg-emerald-600 px-3 py-2 text-sm text-white disabled:opacity-50"
       >
         {isSaving ? "Saving..." : "Update Session"}
       </button>

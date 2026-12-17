@@ -387,7 +387,7 @@ export function NewLogForm() {
   return (
     <section className="space-y-4">
       {toast ? (
-        <div className="rounded border border-emerald-700/60 bg-emerald-950/30 px-3 py-2 text-sm text-emerald-300">
+        <div className="rounded-sm border border-emerald-700/60 bg-emerald-950/30 px-3 py-2 text-sm text-emerald-300">
           {toast}
         </div>
       ) : null}
@@ -397,7 +397,7 @@ export function NewLogForm() {
           type="date"
           value={date}
           onChange={(event) => setDate(event.target.value)}
-          className="rounded border border-slate-700 bg-slate-900 px-3 py-1 text-sm"
+          className="rounded-sm border border-slate-700 bg-slate-900 px-3 py-1 text-sm"
         />
         <label className="flex items-center gap-2 text-sm text-slate-300">
           <input
@@ -408,7 +408,7 @@ export function NewLogForm() {
           Pain flag
         </label>
         {restTimerSeconds !== null ? (
-          <div className="rounded border border-slate-700 px-2 py-1 text-sm text-slate-200">
+          <div className="rounded-sm border border-slate-700 px-2 py-1 text-sm text-slate-200">
             Rest Timer ({restTimerLabel}):{" "}
             {restTimerSeconds > 0 ? `${restTimerSeconds}s` : "Done"}
           </div>
@@ -422,7 +422,7 @@ export function NewLogForm() {
             type="button"
             disabled={isSaving}
             onClick={() => void handleQuickLog("Push-up", 10)}
-            className="rounded bg-black px-3 py-1.5 text-xs text-white disabled:opacity-50"
+            className="rounded-sm bg-black px-3 py-1.5 text-xs text-white disabled:opacity-50"
           >
             Push-up 10 reps
           </button>
@@ -430,7 +430,7 @@ export function NewLogForm() {
             type="button"
             disabled={isSaving}
             onClick={() => void handleQuickLog("Bodyweight Squat", 15)}
-            className="rounded bg-black px-3 py-1.5 text-xs text-white disabled:opacity-50"
+            className="rounded-sm bg-black px-3 py-1.5 text-xs text-white disabled:opacity-50"
           >
             Squat 15 reps
           </button>
@@ -438,7 +438,7 @@ export function NewLogForm() {
             type="button"
             disabled={isSaving}
             onClick={() => void handleQuickLog("Pull-up", 5)}
-            className="rounded bg-black px-3 py-1.5 text-xs text-white disabled:opacity-50"
+            className="rounded-sm bg-black px-3 py-1.5 text-xs text-white disabled:opacity-50"
           >
             Pull-up 5 reps
           </button>
@@ -446,7 +446,7 @@ export function NewLogForm() {
             type="button"
             disabled={isSaving}
             onClick={() => void handleRepeatLastSet()}
-            className="rounded border border-slate-700 px-3 py-1.5 text-xs text-slate-200 disabled:opacity-50"
+            className="rounded-sm border border-slate-700 px-3 py-1.5 text-xs text-slate-200 disabled:opacity-50"
           >
             Repeat last set
           </button>
@@ -454,7 +454,7 @@ export function NewLogForm() {
             type="button"
             disabled={isSaving}
             onClick={() => void handleRepeatLast()}
-            className="rounded border border-slate-700 px-3 py-1.5 text-xs text-slate-200 disabled:opacity-50"
+            className="rounded-sm border border-slate-700 px-3 py-1.5 text-xs text-slate-200 disabled:opacity-50"
           >
             Repeat last log
           </button>
@@ -470,7 +470,7 @@ export function NewLogForm() {
               setSelectedCourseId(e.target.value);
               setSelectedDayIndex(""); // Reset day when course changes
             }}
-            className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
+            className="rounded-sm border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
           >
             <option value="">Select course</option>
             {courses.map((course) => (
@@ -482,7 +482,7 @@ export function NewLogForm() {
           <select
             value={selectedDayIndex}
             onChange={(e) => setSelectedDayIndex(Number(e.target.value))}
-            className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
+            className="rounded-sm border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
             disabled={!selectedCourseId}
           >
             <option value="">Select day</option>
@@ -504,7 +504,7 @@ export function NewLogForm() {
           <select
             value={draftExerciseId}
             onChange={(event) => setDraftExerciseId(event.target.value)}
-            className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
+            className="rounded-sm border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
           >
             <option value="">Select exercise</option>
             {exercises.map((exercise) => (
@@ -517,7 +517,7 @@ export function NewLogForm() {
             <button
               type="button"
               onClick={() => setDraftReps((prev) => Math.max(0, prev - 1))}
-              className="rounded border border-slate-700 px-2"
+              className="rounded-sm border border-slate-700 px-2"
             >
               -1
             </button>
@@ -527,12 +527,12 @@ export function NewLogForm() {
               min={0}
               max={500}
               onChange={(event) => setDraftReps(Math.max(0, Number(event.target.value) || 0))}
-              className="w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
+              className="w-full rounded-sm border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
             />
             <button
               type="button"
               onClick={() => setDraftReps((prev) => Math.min(500, prev + 1))}
-              className="rounded border border-slate-700 px-2"
+              className="rounded-sm border border-slate-700 px-2"
             >
               +1
             </button>
@@ -546,7 +546,7 @@ export function NewLogForm() {
                   return Math.max(0, Number((base - 2.5).toFixed(1)));
                 })
               }
-              className="rounded border border-slate-700 px-2"
+              className="rounded-sm border border-slate-700 px-2"
             >
               -2.5
             </button>
@@ -560,7 +560,7 @@ export function NewLogForm() {
               onChange={(event) =>
                 setDraftWeightKg(event.target.value === "" ? "" : Math.max(0, Number(event.target.value)))
               }
-              className="w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
+              className="w-full rounded-sm border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
             />
             <button
               type="button"
@@ -570,7 +570,7 @@ export function NewLogForm() {
                   return Number((base + 2.5).toFixed(1));
                 })
               }
-              className="rounded border border-slate-700 px-2"
+              className="rounded-sm border border-slate-700 px-2"
             >
               +2.5
             </button>
@@ -579,7 +579,7 @@ export function NewLogForm() {
             type="button"
             disabled={isSaving}
             onClick={() => void handleSaveDraftSet()}
-            className="rounded bg-black px-3 py-1.5 text-xs text-white disabled:opacity-50"
+            className="rounded-sm bg-black px-3 py-1.5 text-xs text-white disabled:opacity-50"
           >
             Save Draft Set
           </button>
@@ -594,7 +594,7 @@ export function NewLogForm() {
                 setDraftReps(set.reps);
                 setDraftWeightKg(typeof set.weightKg === "number" ? set.weightKg : "");
               }}
-              className="rounded border border-slate-700 px-2 py-1 text-xs text-slate-300"
+              className="rounded-sm border border-slate-700 px-2 py-1 text-xs text-slate-300"
             >
               {set.exerciseName ?? "Unknown"} {set.reps} reps
               {typeof set.weightKg === "number" ? ` / ${set.weightKg}kg` : ""}
@@ -611,7 +611,7 @@ export function NewLogForm() {
               key={exercise.id}
               type="button"
               onClick={() => addExercise(exercise)}
-              className="rounded border border-slate-700 px-2 py-1 text-xs text-slate-300 hover:bg-slate-800"
+              className="rounded-sm border border-slate-700 px-2 py-1 text-xs text-slate-300 hover:bg-slate-800"
             >
               {exercise.name}
             </button>
@@ -630,7 +630,7 @@ export function NewLogForm() {
             <button
               type="button"
               onClick={() => addSet(block.exerciseId)}
-              className="rounded border border-slate-700 px-2 py-1 text-xs"
+              className="rounded-sm border border-slate-700 px-2 py-1 text-xs"
             >
               Add Set
             </button>
@@ -642,7 +642,7 @@ export function NewLogForm() {
                   <button
                     type="button"
                     onClick={() => nudgeReps(block.exerciseId, setIndex, -1)}
-                    className="rounded border border-slate-700 px-2"
+                    className="rounded-sm border border-slate-700 px-2"
                   >
                     -
                   </button>
@@ -654,12 +654,12 @@ export function NewLogForm() {
                     onChange={(event) =>
                       updateSet(block.exerciseId, setIndex, "reps", Number(event.target.value))
                     }
-                    className="w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
+                    className="w-full rounded-sm border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
                   />
                   <button
                     type="button"
                     onClick={() => nudgeReps(block.exerciseId, setIndex, 1)}
-                    className="rounded border border-slate-700 px-2"
+                    className="rounded-sm border border-slate-700 px-2"
                   >
                     +
                   </button>
@@ -679,7 +679,7 @@ export function NewLogForm() {
                       event.target.value === "" ? "" : Number(event.target.value)
                     )
                   }
-                  className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
+                  className="rounded-sm border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
                 />
                 <div className="flex items-center gap-1">
                   <button
@@ -692,7 +692,7 @@ export function NewLogForm() {
                         Math.max(0, Number(((typeof set.weightKg === "number" ? set.weightKg : 0) - 2.5).toFixed(1)))
                       )
                     }
-                    className="rounded border border-slate-700 px-2"
+                    className="rounded-sm border border-slate-700 px-2"
                   >
                     -2.5
                   </button>
@@ -711,7 +711,7 @@ export function NewLogForm() {
                         event.target.value === "" ? "" : Math.max(0, Number(event.target.value))
                       )
                     }
-                    className="w-full rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
+                    className="w-full rounded-sm border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
                   />
                   <button
                     type="button"
@@ -723,7 +723,7 @@ export function NewLogForm() {
                         Number(((typeof set.weightKg === "number" ? set.weightKg : 0) + 2.5).toFixed(1))
                       )
                     }
-                    className="rounded border border-slate-700 px-2"
+                    className="rounded-sm border border-slate-700 px-2"
                   >
                     +2.5
                   </button>
@@ -742,7 +742,7 @@ export function NewLogForm() {
                       Number(event.target.value)
                     )
                   }
-                  className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
+                  className="rounded-sm border border-slate-700 bg-slate-900 px-2 py-1 text-sm"
                 />
                 <label className="flex items-center gap-2 text-xs text-slate-300">
                   <input
@@ -764,7 +764,7 @@ export function NewLogForm() {
                   onClick={() =>
                     startRestTimer(set.restSeconds, `${block.exerciseName} set ${setIndex + 1}`)
                   }
-                  className="rounded border border-sky-800 px-2 py-1 text-xs text-sky-300"
+                  className="rounded-sm border border-sky-800 px-2 py-1 text-xs text-sky-300"
                 >
                   Complete Set / Start Rest
                 </button>
@@ -780,14 +780,14 @@ export function NewLogForm() {
         type="button"
         onClick={saveLog}
         disabled={isSaving}
-        className="rounded bg-black px-3 py-2 text-sm text-white disabled:opacity-50"
+        className="rounded-sm bg-black px-3 py-2 text-sm text-white disabled:opacity-50"
       >
         {isSaving ? "Saving..." : "Save Session"}
       </button>
       <button
         type="button"
         onClick={() => router.push("/")}
-        className="ml-2 rounded border border-slate-700 px-3 py-2 text-sm text-slate-200"
+        className="ml-2 rounded-sm border border-slate-700 px-3 py-2 text-sm text-slate-200"
       >
         Back to Dashboard
       </button>

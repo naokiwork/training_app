@@ -24,14 +24,14 @@ export default async function PlanDetailPage({
             { label: "Split", value: plan.weeklyStructure },
           ]}
         />
-        <div className="rounded border border-slate-800 p-4">
+        <div className="rounded-sm border border-slate-800 p-4">
           <h2 className="mb-2 font-semibold">Progression Rule</h2>
           <p className="text-sm text-slate-300">{plan.progressionRule}</p>
         </div>
 
         <div className="space-y-3">
           {plan.days.map((day) => (
-            <article key={day.day} className="rounded border border-slate-800 p-4">
+            <article key={day.day} className="rounded-sm border border-slate-800 p-4">
               <h3 className="font-semibold">{day.day}</h3>
               <p className="mb-2 text-xs text-slate-400">{day.focus}</p>
               <ul className="space-y-1 text-sm">

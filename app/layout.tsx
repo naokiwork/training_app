@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/settings">Settings</Link>
               <Link
                 href="/log/new"
-                className="rounded bg-black px-3 py-1 font-medium text-white"
+                className="rounded-sm bg-black px-3 py-1 font-medium text-white"
               >
                 New Log
               </Link>

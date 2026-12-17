@@ -59,11 +59,11 @@ export default function SettingsPage() {
         type="button"
         onClick={() => void handleExport()}
         disabled={loading}
-        className="rounded bg-black px-4 py-2 text-sm text-white disabled:opacity-50"
+        className="rounded-sm bg-black px-4 py-2 text-sm text-white disabled:opacity-50"
       >
         Export Backup (JSON)
       </button>
-      <div className="rounded border border-slate-800 p-3">
+      <div className="rounded-sm border border-slate-800 p-3">
         <label className="mb-2 block text-sm text-slate-300" htmlFor="import-file">
           Import Backup (overwrites current local data)
         </label>

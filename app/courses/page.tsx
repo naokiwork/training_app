@@ -22,7 +22,7 @@ export default async function CoursesPage() {
         Structured programs with day-by-day templates. Click any course to view details.
       </p>
       {courses.length === 0 ? (
-        <div className="rounded border border-slate-800 p-4 text-sm text-slate-400">
+        <div className="rounded-sm border border-slate-800 p-4 text-sm text-slate-400">
           No courses available.
         </div>
       ) : (
@@ -31,7 +31,7 @@ export default async function CoursesPage() {
             <Link
               key={course.id}
               href={`/courses/${course.id}`}
-              className="rounded border border-slate-800 p-4 hover:bg-slate-900"
+              className="rounded-sm border border-slate-800 p-4 hover:bg-slate-900"
             >
               <div className="mb-2 flex items-center justify-between">
                 <h2 className="font-semibold">{course.title}</h2>
