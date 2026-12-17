@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ReactNode } from "react";
 
+// Every page is rendered per request, so each one gets the nonce from proxy.ts.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Calisthenics Training App",
   description: "Workout log, exercise guide, and plans",
