@@ -72,21 +72,21 @@ export function Heatmap() {
   }, [days]);
 
   if (loading) {
-    return <div className="rounded border border-slate-800 p-4 text-sm text-slate-400">Loading heatmap...</div>;
+    return <div className="rounded-sm border border-slate-800 p-4 text-sm text-slate-400">Loading heatmap...</div>;
   }
 
   if (error) {
-    return <div className="rounded border border-slate-800 p-4 text-sm text-rose-400">{error}</div>;
+    return <div className="rounded-sm border border-slate-800 p-4 text-sm text-rose-400">{error}</div>;
   }
 
   if (data.length === 0) {
-    return <div className="rounded border border-slate-800 p-4 text-sm text-slate-400">No data yet.</div>;
+    return <div className="rounded-sm border border-slate-800 p-4 text-sm text-slate-400">No data yet.</div>;
   }
 
   const max = Math.max(...data.map((item) => item.sets), 0);
 
   return (
-    <div className="space-y-2 rounded border border-slate-800 p-4">
+    <div className="space-y-2 rounded-sm border border-slate-800 p-4">
       <h2 className="text-sm font-semibold text-slate-200">Training Contributions (last {data.length} days)</h2>
       <div ref={gridContainerRef} className="w-full overflow-hidden">
         <div className="grid auto-cols-max grid-flow-col grid-rows-7 gap-px">

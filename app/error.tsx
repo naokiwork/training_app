@@ -21,13 +21,13 @@ export default function GlobalError({
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-6">
-      <div className="space-y-3 rounded border border-rose-800 p-4">
+      <div className="space-y-3 rounded-sm border border-rose-800 p-4">
         <h2 className="text-lg font-semibold text-rose-300">Something went wrong</h2>
         <p className="text-sm text-rose-400">An unexpected error occurred.</p>
         <button
           type="button"
           onClick={reset}
-          className="rounded border border-rose-700 px-3 py-1 text-sm text-rose-300"
+          className="rounded-sm border border-rose-700 px-3 py-1 text-sm text-rose-300"
         >
           Retry
         </button>

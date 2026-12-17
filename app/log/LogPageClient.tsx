@@ -130,13 +130,13 @@ export function LogPageClient({
           <h1 className="text-2xl font-bold">Workout Log</h1>
           <p className="text-sm text-slate-400">Review and track your local training history.</p>
         </div>
-        <Link href="/log/new" className="rounded bg-emerald-600 px-3 py-2 text-sm text-white">
+        <Link href="/log/new" className="rounded-sm bg-emerald-600 px-3 py-2 text-sm text-white">
           New Session
         </Link>
       </div>
 
       {!premium ? (
-        <p className="rounded border border-amber-700/60 bg-amber-950/30 p-3 text-xs text-amber-300">
+        <p className="rounded-sm border border-amber-700/60 bg-amber-950/30 p-3 text-xs text-amber-300">
           Free plan: last 30 days only (local-first mode).
         </p>
       ) : null}
@@ -157,9 +157,9 @@ export function LogPageClient({
           type="date"
           value={selectedDate}
           onChange={(event) => setSelectedDate(event.target.value)}
-          className="rounded border border-slate-700 bg-slate-900 px-3 py-1 text-sm"
+          className="rounded-sm border border-slate-700 bg-slate-900 px-3 py-1 text-sm"
         />
-        <button type="submit" className="rounded border border-slate-700 px-3 py-1 text-sm">
+        <button type="submit" className="rounded-sm border border-slate-700 px-3 py-1 text-sm">
           Apply
         </button>
       </form>
@@ -193,7 +193,7 @@ export function LogPageClient({
                   type="button"
                   disabled={quickSaving}
                   onClick={() => void handleQuickLog("push-up", 10)}
-                  className="rounded bg-black px-3 py-1.5 text-xs text-white disabled:opacity-50"
+                  className="rounded-sm bg-black px-3 py-1.5 text-xs text-white disabled:opacity-50"
                 >
                   Push-up 10 reps
                 </button>
@@ -201,7 +201,7 @@ export function LogPageClient({
                   type="button"
                   disabled={quickSaving}
                   onClick={() => void handleQuickLog("bodyweight-squat", 15)}
-                  className="rounded bg-black px-3 py-1.5 text-xs text-white disabled:opacity-50"
+                  className="rounded-sm bg-black px-3 py-1.5 text-xs text-white disabled:opacity-50"
                 >
                   Squat 15 reps
                 </button>
@@ -209,7 +209,7 @@ export function LogPageClient({
                   type="button"
                   disabled={quickSaving}
                   onClick={() => void handleQuickLog("pull-up", 5)}
-                  className="rounded bg-black px-3 py-1.5 text-xs text-white disabled:opacity-50"
+                  className="rounded-sm bg-black px-3 py-1.5 text-xs text-white disabled:opacity-50"
                 >
                   Pull-up 5 reps
                 </button>
@@ -217,7 +217,7 @@ export function LogPageClient({
                   type="button"
                   disabled={quickSaving}
                   onClick={() => void handleRepeatLast()}
-                  className="rounded border border-slate-700 px-3 py-1.5 text-xs text-slate-200 disabled:opacity-50"
+                  className="rounded-sm border border-slate-700 px-3 py-1.5 text-xs text-slate-200 disabled:opacity-50"
                 >
                   Repeat Last Log
                 </button>
@@ -252,7 +252,7 @@ export function LogPageClient({
 
                   <div className="space-y-3">
                     {session.exercises.map((exerciseBlock) => (
-                      <div key={exerciseBlock.id} className="rounded border border-slate-800 p-3">
+                      <div key={exerciseBlock.id} className="rounded-sm border border-slate-800 p-3">
                         <h3 className="font-medium">{exerciseBlock.exerciseName}</h3>
                         <p className="mb-2 text-xs text-slate-400">
                           Category: {exerciseBlock.category ?? "uncategorized"}

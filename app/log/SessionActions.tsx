@@ -38,7 +38,7 @@ export function SessionActions({
     <div className="flex items-center gap-2">
       <Link
         href={`/log/${sessionId}/edit`}
-        className="rounded border border-slate-700 px-2 py-1 text-xs text-slate-200"
+        className="rounded-sm border border-slate-700 px-2 py-1 text-xs text-slate-200"
       >
         Edit
       </Link>
@@ -46,7 +46,7 @@ export function SessionActions({
         type="button"
         onClick={handleDelete}
         disabled={deleting}
-        className="rounded border border-rose-800 px-2 py-1 text-xs text-rose-300 disabled:opacity-50"
+        className="rounded-sm border border-rose-800 px-2 py-1 text-xs text-rose-300 disabled:opacity-50"
       >
         {deleting ? "Deleting..." : "Delete"}
       </button>

@@ -35,14 +35,14 @@ export default async function ExercisesPage({
         ]}
       />
       <h1 className="text-2xl font-bold">Exercise Guide</h1>
-      <form method="GET" className="space-y-2 rounded border border-slate-800 p-3">
+      <form method="GET" className="space-y-2 rounded-sm border border-slate-800 p-3">
         <input
           name="search"
           defaultValue={search}
           placeholder="Search by exercise or purpose..."
-          className="w-full rounded border border-slate-700 bg-slate-900 px-3 py-2 text-sm"
+          className="w-full rounded-sm border border-slate-700 bg-slate-900 px-3 py-2 text-sm"
         />
-        <div className="inline-flex flex-wrap rounded border border-slate-700 p-1">
+        <div className="inline-flex flex-wrap rounded-sm border border-slate-700 p-1">
           <button
             type="submit"
             name="category"
@@ -70,7 +70,7 @@ export default async function ExercisesPage({
       </form>
 
       {exercises.length === 0 ? (
-        <div className="rounded border border-slate-800 p-4 text-sm text-slate-400">
+        <div className="rounded-sm border border-slate-800 p-4 text-sm text-slate-400">
           No exercises match your current filters.
         </div>
       ) : (
@@ -79,7 +79,7 @@ export default async function ExercisesPage({
             <Link
               key={exercise.id}
               href={`/exercises/${exercise.id}`}
-              className="rounded border border-slate-800 p-3 hover:bg-slate-900"
+              className="rounded-sm border border-slate-800 p-3 hover:bg-slate-900"
             >
               <h2 className="font-semibold">{exercise.name}</h2>
               <p className="text-xs text-slate-400">{exercise.category ?? "uncategorized"}</p>
