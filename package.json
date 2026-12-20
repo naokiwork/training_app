@@ -34,7 +34,7 @@
     "@types/react-dom": "^19.2.3",
     "@typescript-eslint/parser": "^8.76.0",
     "eslint": "^9.39.3",
-    "eslint-config-next": "^16.5.1",
+    "eslint-config-next": "^16.5.3",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.2",
